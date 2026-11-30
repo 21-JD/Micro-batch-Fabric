@@ -9,7 +9,7 @@ The project uses the 2023 NYC Yellow Taxi dataset to simulate real-time data ing
 
 ## Architecture
 
-![Microsoft Fabric Project Architecture](j.jpeg)
+![Microsoft Fabric Project Architecture](img/j.jpeg)
 
 ## Project Overview
 
