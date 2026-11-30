@@ -41,11 +41,9 @@ Fabric notebooks then process the data incrementally using **Delta Change Data F
 | Fabric Lakehouse | Centralized data storage |
 | PySpark | Data transformation |
 | Delta Lake | Lakehouse storage and transaction management |
-| Delta Change Data Feed | Incremental data processing |
+| Delta Change Data Feed | Incremental data processing for Silver Layer |
 | Fabric Data Pipeline | Notebook orchestration |
 | Python | Simulated streaming producer |
-| Power BI | Data visualization and analytics |
-| GitHub | Source code and version control |
 
 ---
 
@@ -63,7 +61,7 @@ Responsibilities:
 - Ingest incoming micro-batches.
 - Preserve the original taxi trip attributes.
 - Retain ingestion metadata such as `source` and `ingestion_time`.
-- Enable Delta Change Data Feed for incremental downstream processing.
+- Enable incremental processing using ingestion time.
 
 The Bronze layer acts as the raw landing zone for incoming data.
 
@@ -82,10 +80,11 @@ Transformations include:
 - Filtering invalid records.
 - Calculating trip duration in minutes.
 - Deriving pickup month for analytical use.
+- Enable Delta Change Data Feed for incremental downstream processing.
 
 **Incremental Processing:**
 
-Delta Change Data Feed identifies newly inserted Bronze records. Only new records are processed and appended to Silver, avoiding unnecessary full-table processing during subsequent runs.
+Ingestion time logic identifies newly inserted Bronze records. Only new records are processed and appended to Silver, avoiding unnecessary full-table processing during subsequent runs.
 
 ### 3. Gold Layer
 
@@ -181,36 +180,6 @@ This separates continuous event ingestion from scheduled analytical processing.
 
 ---
 
-## GitHub Integration
-
-GitHub is used for source code management and project version control.
-
-The repository can contain:
-- Python streaming producer.
-- Fabric notebook source files.
-- Project architecture diagram.
-- README and documentation.
-
-The actual taxi dataset and Lakehouse tables remain stored in Microsoft Fabric OneLake rather than being pushed to GitHub.
-
----
-
-## Key Engineering Concepts Demonstrated
-
-- Simulated streaming ingestion using Python.
-- Event-driven data ingestion with Microsoft Fabric Eventstream.
-- Medallion Lakehouse architecture.
-- PySpark transformations and data quality validation.
-- Delta Lake transaction management.
-- Incremental processing with Delta Change Data Feed.
-- Delta version-based checkpoint management.
-- Star schema modelling.
-- Incremental fact and dimension loading.
-- Aggregate maintenance for analytical workloads.
-- Pipeline orchestration using Microsoft Fabric Data Pipeline.
-
----
-
 ## Future Enhancements
 
 - Integrate NYC Taxi Zone lookup data to enrich location dimensions.
@@ -218,10 +187,3 @@ The actual taxi dataset and Lakehouse tables remain stored in Microsoft Fabric O
 - Add pipeline execution logging and failure monitoring.
 - Improve recovery handling for partially completed incremental runs.
 
----
-
-## Disclaimer
-
-This project uses simulated streaming ingestion. The Python producer sends historical NYC Yellow Taxi records in micro-batches to demonstrate streaming ingestion and incremental data processing.
-
-The project is intended for learning and demonstrating Microsoft Fabric data engineering capabilities.
