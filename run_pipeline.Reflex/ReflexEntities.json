@@ -1,0 +1,52 @@
+[
+    {
+        "uniqueIdentifier": "b3b5c7f7-f1f2-4711-b7e9-fb65e6a92341",
+        "payload": {
+            "name": "EventStream",
+            "metadata": {
+                "eventstreamArtifactId": "6607a1ad-e8b2-4bf0-90a6-9ddb14395beb"
+            }
+        },
+        "type": "eventstreamSource-v1"
+    },
+    {
+        "uniqueIdentifier": "78005101-add3-42eb-861b-65016e2fdbe8",
+        "payload": {
+            "name": "data_ingestion-stream",
+            "definition": {
+                "type": "Event",
+                "instance": "{\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"SourceEventStep\",\"id\":\"d9b17ba9-6d87-40e6-83d6-961496686f21\",\"rows\":[{\"name\":\"SourceSelector\",\"kind\":\"SourceReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"b3b5c7f7-f1f2-4711-b7e9-fb65e6a92341\"}]}]}]}"
+            }
+        },
+        "type": "timeSeriesView-v1"
+    },
+    {
+        "uniqueIdentifier": "646d049e-e65f-4b28-976a-7541b15cd868",
+        "payload": {
+            "name": "Fabric item action",
+            "fabricItem": {
+                "itemId": "2795b137-ddc0-a83f-450c-6db654c52fc2",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "itemType": "Pipeline"
+            },
+            "jobType": "Pipeline"
+        },
+        "type": "fabricItemAction-v1"
+    },
+    {
+        "uniqueIdentifier": "787c8c53-b424-4a9c-a556-5622769699e7",
+        "payload": {
+            "name": "trigger",
+            "definition": {
+                "type": "Rule",
+                "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"60536451-ed38-4cc8-82d5-8b2c58b8b082\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"78005101-add3-42eb-861b-65016e2fdbe8\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"95f7fad9-263d-4480-bd6e-40e8c79971f7\",\"rows\":[{\"name\":\"NoHeartbeat\",\"kind\":\"NoHeartbeat\",\"arguments\":[{\"name\":\"duration\",\"type\":\"timeSpan\",\"value\":600000.0}]}]},{\"name\":\"ActStep\",\"id\":\"41a06132-bd5c-44ca-9145-7742b3213eb3\",\"rows\":[{\"name\":\"FabricItemBinding\",\"kind\":\"FabricItemInvocation\",\"arguments\":[{\"name\":\"fabricJobConnectionDocumentId\",\"type\":\"string\",\"value\":\"646d049e-e65f-4b28-976a-7541b15cd868\"},{\"name\":\"parameters\",\"type\":\"array\",\"values\":[]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]},{\"name\":\"workspaceId\",\"type\":\"string\",\"value\":\"00000000-0000-0000-0000-000000000000\"},{\"name\":\"itemId\",\"type\":\"string\",\"value\":\"2795b137-ddc0-a83f-450c-6db654c52fc2\"},{\"name\":\"itemType\",\"type\":\"string\",\"value\":\"Pipeline\"},{\"name\":\"jobType\",\"type\":\"string\",\"value\":\"Pipeline\"}]}]}]}",
+                "settings": {
+                    "shouldRun": true,
+                    "shouldApplyRuleOnUpdate": true,
+                    "delayToleranceMs": 120000
+                }
+            }
+        },
+        "type": "timeSeriesView-v1"
+    }
+]

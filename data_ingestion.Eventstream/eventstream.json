@@ -1,0 +1,794 @@
+{
+    "sources": [
+        {
+            "id": "4657735c-3486-4b6c-85f8-2d5e51b97667",
+            "name": "NYC_CES",
+            "type": "CustomEndpoint",
+            "properties": {}
+        }
+    ],
+    "destinations": [
+        {
+            "id": "74c46201-a360-468c-b681-d030c30f437c",
+            "name": "Lakehouse",
+            "type": "Lakehouse",
+            "properties": {
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "itemId": "bd07786a-9385-921b-40fe-d169641e33d3",
+                "schema": "bronze",
+                "deltaTable": "bronze_raw",
+                "inputSerialization": {
+                    "type": "Json",
+                    "properties": {
+                        "encoding": "UTF8"
+                    }
+                }
+            },
+            "inputNodes": [
+                {
+                    "name": "ManageFields"
+                }
+            ],
+            "inputSchemas": [
+                {
+                    "name": "ManageFields",
+                    "schema": {
+                        "columns": [
+                            {
+                                "name": "VendorID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tpep_pickup_datetime",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tpep_dropoff_datetime",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "passenger_count",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "trip_distance",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "RatecodeID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "store_and_fwd_flag",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "PULocationID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "DOLocationID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "payment_type",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "fare_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "extra",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "mta_tax",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tip_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tolls_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "improvement_surcharge",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "total_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "congestion_surcharge",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "airport_fee",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "event_id",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "source",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "ingestion_time",
+                                "type": "DateTime",
+                                "fields": null,
+                                "items": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "b3b5c7f7-f1f2-4711-b7e9-fb65e6a92341",
+            "name": "Activator",
+            "type": "Activator",
+            "properties": {
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "itemId": "84e42202-2871-8122-4048-aa5ca83b7685",
+                "inputSerialization": {
+                    "type": "Json",
+                    "properties": {
+                        "encoding": "UTF8"
+                    }
+                }
+            },
+            "inputNodes": [
+                {
+                    "name": "ManageFields1"
+                }
+            ],
+            "inputSchemas": [
+                {
+                    "name": "ManageFields1",
+                    "schema": {
+                        "columns": [
+                            {
+                                "name": "event_id",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "streams": [
+        {
+            "id": "4a033118-3e56-4aef-b66a-ea479f8fd15f",
+            "name": "data_ingestion-stream",
+            "type": "DefaultStream",
+            "properties": {},
+            "inputNodes": [
+                {
+                    "name": "NYC_CES"
+                }
+            ]
+        }
+    ],
+    "operators": [
+        {
+            "name": "ManageFields",
+            "type": "ManageFields",
+            "inputNodes": [
+                {
+                    "name": "data_ingestion-stream"
+                }
+            ],
+            "properties": {
+                "columns": [
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "VendorID",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "VendorID"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "tpep_pickup_datetime",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "tpep_pickup_datetime"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "tpep_dropoff_datetime",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "tpep_dropoff_datetime"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "passenger_count",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "passenger_count"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "trip_distance",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "trip_distance"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "RatecodeID",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "RatecodeID"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "store_and_fwd_flag",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "store_and_fwd_flag"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "PULocationID",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "PULocationID"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "DOLocationID",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "DOLocationID"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "payment_type",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "payment_type"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "fare_amount",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "fare_amount"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "extra",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "extra"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "mta_tax",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "mta_tax"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "tip_amount",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "tip_amount"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "tolls_amount",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "tolls_amount"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "improvement_surcharge",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "improvement_surcharge"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "total_amount",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "total_amount"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "congestion_surcharge",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "congestion_surcharge"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "airport_fee",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "airport_fee"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "event_id",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "event_id"
+                    },
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "source",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "source"
+                    },
+                    {
+                        "type": "FunctionCall",
+                        "properties": {
+                            "functionName": "SystemTimestamp",
+                            "arguments": []
+                        },
+                        "alias": "ingestion_time"
+                    }
+                ]
+            },
+            "inputSchemas": [
+                {
+                    "name": "data_ingestion-stream",
+                    "schema": {
+                        "columns": [
+                            {
+                                "name": "VendorID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tpep_pickup_datetime",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tpep_dropoff_datetime",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "passenger_count",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "trip_distance",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "RatecodeID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "store_and_fwd_flag",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "PULocationID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "DOLocationID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "payment_type",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "fare_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "extra",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "mta_tax",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tip_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tolls_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "improvement_surcharge",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "total_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "congestion_surcharge",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "airport_fee",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "event_id",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "source",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ManageFields1",
+            "type": "ManageFields",
+            "inputNodes": [
+                {
+                    "name": "data_ingestion-stream"
+                }
+            ],
+            "properties": {
+                "columns": [
+                    {
+                        "type": "Rename",
+                        "properties": {
+                            "column": {
+                                "expressionType": "ColumnReference",
+                                "node": null,
+                                "columnName": "event_id",
+                                "columnPathSegments": []
+                            }
+                        },
+                        "alias": "event_id"
+                    }
+                ]
+            },
+            "inputSchemas": [
+                {
+                    "name": "data_ingestion-stream",
+                    "schema": {
+                        "columns": [
+                            {
+                                "name": "VendorID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tpep_pickup_datetime",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tpep_dropoff_datetime",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "passenger_count",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "trip_distance",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "RatecodeID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "store_and_fwd_flag",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "PULocationID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "DOLocationID",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "payment_type",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "fare_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "extra",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "mta_tax",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tip_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "tolls_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "improvement_surcharge",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "total_amount",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "congestion_surcharge",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "airport_fee",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "event_id",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            },
+                            {
+                                "name": "source",
+                                "type": "Nvarchar(max)",
+                                "fields": null,
+                                "items": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "compatibilityLevel": "1.1"
+}

@@ -1,0 +1,11 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata": {
+        "type": "Reflex",
+        "displayName": "run_pipeline"
+    },
+    "config": {
+        "version": "2.0",
+        "logicalId": "84e42202-2871-8122-4048-aa5ca83b7685"
+    }
+}
